@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">🍳 Recipe<span>Manager</span></div>
+
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search recipes, ingredients, tags… (Ctrl+F)"
+          autocomplete="off"
+          aria-label="Search recipes"
+        >
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-import" class="btn btn--ghost btn--sm" title="Import recipes from JSON">⬆ Import</button>
+        <button id="btn-export" class="btn btn--ghost btn--sm" title="Export recipes to JSON">⬇ Export</button>
+        <button id="btn-add-recipe" class="btn btn--primary btn--sm">+ Add Recipe</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main Layout ─────────────────────────────────────────────────────── -->
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Filters -->
+      <div class="sidebar-card">
+        <h4>Filters</h4>
+        <div class="filter-group">
+          <label for="filter-category">Category</label>
+          <select id="filter-category" aria-label="Filter by category"></select>
+
+          <label for="filter-difficulty">Difficulty</label>
+          <select id="filter-difficulty" aria-label="Filter by difficulty"></select>
+
+          <label for="filter-preptime">Total Time</label>
+          <select id="filter-preptime" aria-label="Filter by prep time"></select>
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="filter-favorites">
+            ★ Favorites only
+          </label>
+        </div>
+      </div>
+
+      <!-- Sort -->
+      <div class="sidebar-card">
+        <h4>Sort</h4>
+        <div class="sort-row">
+          <select id="sort-by" aria-label="Sort by"></select>
+          <select id="sort-order" aria-label="Sort order">
+            <option value="desc">↓ Desc</option>
+            <option value="asc">↑ Asc</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <div class="sidebar-card">
+        <div id="tags-panel"></div>
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-toolbar">
+        <span id="recipe-count" class="recipe-count"></span>
+        <div class="view-toggle">
+          <button id="btn-grid-view" class="btn active" title="Grid view">⊞</button>
+          <button id="btn-list-view" class="btn" title="List view">☰</button>
+        </div>
+      </div>
+
+      <div id="recipes-grid" class="recipes-grid"></div>
+    </main>
+
+  </div>
+
+  <!-- ── Modal ───────────────────────────────────────────────────────────── -->
+  <div id="modal" hidden role="dialog" aria-modal="true" aria-label="Recipe dialog">
+    <div id="modal-content"></div>
+  </div>
+
+  <!-- ── Toast Notifications ─────────────────────────────────────────────── -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ── Scripts ─────────────────────────────────────────────────────────── -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
